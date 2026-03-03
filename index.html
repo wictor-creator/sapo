@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Educativo - Anatomia do Sapo</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #1e3c2f, #2e8b57);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+h1 {
+  margin: 20px;
+}
+
+.game-container {
+  background: #0f241c;
+  border-radius: 20px;
+  padding: 20px;
+  width: 95%;
+  max-width: 900px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.frog-area {
+  position: relative;
+  margin: 20px auto;
+  width: 300px;
+  height: 400px;
+}
+
+.frog-base {
+  width: 100%;
+}
+
+.organ-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: none;
+}
+
+.controls {
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  background: #7ed957;
+}
+
+button:hover {
+  background: #5cc744;
+}
+
+.info-box {
+  margin-top: 20px;
+  background: #143d2c;
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 80px;
+}
+
+footer {
+  margin: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Exploração Game: Anatomia do Sapo</h1>
+
+<div class="game-container">
+
+  <p>Clique nos botões para "abrir" o sapo e visualizar cada sistema.</p>
+
+  <div class="frog-area">
+    <!-- Sapo estilo cartoon base -->
+    <img src="https://i.imgur.com/4AiXzf8.png" class="frog-base" alt="Sapo Cartoon">
+
+    <!-- Camadas internas (ilustrações simples estilo game) -->
+    <img src="https://i.imgur.com/Z8Y6XKZ.png" id="pele" class="organ-layer">
+    <img src="https://i.imgur.com/0rVeh4A.png" id="coracao" class="organ-layer">
+    <img src="https://i.imgur.com/F28w3Ac.png" id="pulmoes" class="organ-layer">
+    <img src="https://i.imgur.com/Y3F5Z6O.png" id="figado" class="organ-layer">
+    <img src="https://i.imgur.com/1Q9Z1Zm.png" id="digestivo" class="organ-layer">
+  </div>
+
+  <div class="controls">
+    <button onclick="mostrar('pele')">Pele</button>
+    <button onclick="mostrar('coracao')">Coração</button>
+    <button onclick="mostrar('pulmoes')">Pulmões</button>
+    <button onclick="mostrar('figado')">Fígado</button>
+    <button onclick="mostrar('digestivo')">Sistema Digestivo</button>
+    <button onclick="resetar()">Fechar</button>
+  </div>
+
+  <div class="info-box" id="info">
+    Selecione uma estrutura para aprender.
+  </div>
+
+</div>
+
+<footer>
+Simulação educativa estilo game para aprendizado de biologia. Nenhum animal real foi utilizado.
+</footer>
+
+<script>
+
+function esconderTodos() {
+  const layers = document.querySelectorAll('.organ-layer');
+  layers.forEach(layer => layer.style.display = 'none');
+}
+
+function mostrar(id) {
+  esconderTodos();
+  document.getElementById(id).style.display = 'block';
+
+  const info = document.getElementById('info');
+
+  switch(id) {
+    case 'pele':
+      info.innerHTML = "<strong>Pele:</strong> A pele do sapo é fina e úmida. Permite respiração cutânea e absorção de água. Também protege contra predadores.";
+      break;
+    case 'coracao':
+      info.innerHTML = "<strong>Coração:</strong> Possui três cavidades (dois átrios e um ventrículo). Realiza circulação dupla incompleta.";
+      break;
+    case 'pulmoes':
+      info.innerHTML = "<strong>Pulmões:</strong> Estruturas simples que auxiliam na respiração aérea junto com a pele.";
+      break;
+    case 'figado':
+      info.innerHTML = "<strong>Fígado:</strong> Órgão grande responsável por armazenar energia e desintoxicar o organismo.";
+      break;
+    case 'digestivo':
+      info.innerHTML = "<strong>Sistema Digestivo:</strong> O estômago inicia a digestão de insetos. O intestino absorve os nutrientes.";
+      break;
+  }
+}
+
+function resetar() {
+  esconderTodos();
+  document.getElementById('info').innerHTML = "Selecione uma estrutura para aprender.";
+}
+
+</script>
+
+</body>
+</html>
